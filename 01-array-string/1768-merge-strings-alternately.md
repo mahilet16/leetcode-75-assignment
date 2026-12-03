@@ -63,4 +63,3 @@ Problem: 1768. Merge Strings Alternately
 Language: Python 3
 
 Result: Accepted
-i placed the proof in screenshouts folder.
