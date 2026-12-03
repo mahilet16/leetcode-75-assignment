@@ -54,12 +54,3 @@ I learned how to use two pointers to access characters from two different string
 
 Finally, I learned how to use a list to build a result and convert it into a string using `join()`.
 
-## Proof of Acceptance
-
-Platform: LeetCode
-
-Problem: 1768. Merge Strings Alternately
-
-Language: Python 3
-
-Result: Accepted

@@ -105,26 +105,3 @@ Finally, I had a problem with swapping the characters. My first approach overwro
 
 Through these mistakes, I understood how the Two Pointers technique works and why the movement of each pointer must follow the conditions of the problem.
 
-## Proof of Acceptance
-
-Problem: 345. Reverse Vowels of a String
-
-Platform: LeetCode
-
-Language: Python 3
-
-Result: Accepted
-
-Test Cases Passed: 481 / 481
-
-Runtime: 15 ms
-
-Runtime Percentile: 75.45%
-
-Memory: 13.49 MB
-
-Memory Percentile: 92.13%
-
-Submission Date: December 3, 2026
-
-The screenshots showing the successful test run and the accepted submission are saved in the screenshots folder of this repository.
