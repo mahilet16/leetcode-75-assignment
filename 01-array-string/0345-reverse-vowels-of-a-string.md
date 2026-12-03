@@ -1,185 +1,130 @@
 # 345. Reverse Vowels of a String
 
-**Difficulty:** Easy
+Difficulty: Easy
 
-**Topic:** String / Two Pointers
+Topic: String / Two Pointers
 
-**Programming Language:** Python 3
+Programming Language: Python 3
 
-**Submission Status:** Accepted
+Submission Status: Accepted
 
----
+## 1. Problem Explanation
 
-## 1. Problem in My Own Words
+In this problem, we are given a string, and we have to reverse only the vowels in it. The other characters, especially the consonants, should stay in their original positions.
 
-The problem gives us a string and asks us to reverse only the vowels in that string.
+The vowels include both lowercase and uppercase letters (a, e, i, o, u).
 
-The vowels are:
+For example:
 
-- a, e, i, o, u
-- A, E, I, O, U
+Input: `s = "hello"`
 
-All consonants and other characters must remain in their original positions.
+Output: `"holle"`
 
-### Example
-
-**Input:**
-```python
-s = "hello"
-```
-
-**Output:**
-```text
-"holle"
-```
-
-Explanation: The vowels 'e' and 'o' exchange their positions.
-
----
+In this example, the vowels 'e' and 'o' exchange their positions, while the other letters remain unchanged.
 
 ## 2. Key Idea / Pattern
 
-The main technique used to solve this problem is the Two Pointers technique.
+To solve this problem, I used the Two Pointers technique.
 
-We use two pointers:
+I started by creating two pointers. The first one, called `left`, starts at the beginning of the string, while the second one, called `right`, starts at the end.
 
-- `left`: starts at the beginning of the string.
-- `right`: starts at the end of the string.
+The left pointer moves forward until it finds a vowel, and the right pointer moves backward until it also finds a vowel. Once both pointers find vowels, I swap their positions.
 
-Both pointers move toward the center.
-
-The left pointer searches for a vowel from the beginning, while the right pointer searches for a vowel from the end.
-
-When both pointers find vowels, we swap their positions.
-
----
+I continue doing this until the two pointers meet or cross each other.
 
 ## 3. Step-by-Step Approach
 
-1. Store all lowercase and uppercase vowels in a string called `vowels`.
-2. Convert the original string into a list because Python strings are immutable.
-3. Initialize `left = 0`.
-4. Initialize `right = len(s) - 1`.
-5. Continue while `left < right`.
-6. Move the left pointer forward until it finds a vowel.
-7. Move the right pointer backward until it finds a vowel.
-8. Swap the two vowels.
-9. Move both pointers toward the center.
-10. Convert the list back into a string using `"".join(s)`.
-11. Return the final string.
+First, I stored all lowercase and uppercase vowels in a variable called `vowels`.
 
----
+Since Python strings cannot be modified directly, I converted the given string into a list using `list(s)`.
 
-## 4. Walkthrough on an Example
+Then I initialized `left = 0` and `right = len(s) - 1` so that the two pointers start from opposite ends.
 
-**Input:**
-```python
-s = "hello"
-```
+I used a while loop that continues as long as `left < right`. Inside the loop, the left pointer moves forward until it finds a vowel, while the right pointer moves backward until it finds one too.
 
-Initially:
+After finding two vowels, I swapped their positions using:
 
-- `left = 0`
-- `right = 4`
+`s[left], s[right] = s[right], s[left]`
 
-The first character is `h`, which is not a vowel. Therefore, the left pointer moves to index 1.
+Then I moved both pointers toward the center and repeated the same process.
 
-The character at index 1 is `e`, which is a vowel.
+Finally, I converted the list back into a string using `"".join(s)` and returned the result.
 
-The right pointer starts at index 4, where the character is `o`, also a vowel.
+## 4. Example Walkthrough
 
-We swap `e` and `o`.
+Let's take the input `"hello"`.
 
-The string becomes:
+At the beginning, the left pointer is at index 0, where the character is 'h', and the right pointer is at index 4, where the character is 'o'.
 
-```text
-holle
-```
+Since 'h' is not a vowel, the left pointer moves forward to index 1, where it finds 'e'.
 
-The pointers continue moving toward the center. They eventually cross, so the loop terminates.
+The right pointer is already pointing to 'o', which is also a vowel.
 
-**Final Output:**
-```text
-"holle"
-```
+Now both pointers have found vowels, so I swap 'e' and 'o'.
 
----
+The string becomes `"holle"`.
 
-## 5. Complexity Analysis
+After that, both pointers continue moving toward the center. When they meet or cross each other, the loop stops.
 
-### Time Complexity: O(n)
+The final output is `"holle"`.
 
-The two pointers move through the string from opposite directions.
+## 5. Time and Space Complexity
 
-Each character is examined at most a constant number of times.
+Time Complexity: O(n)
 
-Therefore, the time complexity is O(n), where n is the length of the string.
+The solution takes O(n) time because both pointers move through the string from opposite directions. Each character is checked at most a constant number of times. Converting the list back into a string also takes O(n) time.
 
-### Space Complexity: O(n)
+Space Complexity: O(n)
 
-We convert the original string into a list of characters.
-
-The list requires additional space proportional to the length of the string.
-
-Therefore, the space complexity is O(n).
-
----
+I converted the original string into a list so that I could change individual characters. This list requires additional space depending on the length of the string. Therefore, the space complexity is O(n).
 
 ## 6. Edge Cases
 
-The solution should also handle:
+I also considered different situations that the solution should handle, such as:
 
-- A string containing no vowels.
-- A string containing only vowels.
-- A string containing one character.
-- A string containing uppercase vowels.
-- An empty string.
-- A string containing repeated vowels.
-
-Examples:
-
-| Input | Output |
-|---|---|
-| "hello" | "holle" |
-| "leetcode" | "leotcede" |
-| "aA" | "Aa" |
-| "rhythm" | "rhythm" |
-| "aeiou" | "uoiea" |
-
----
+1. A string that does not contain any vowels.
+2. A string containing only vowels.
+3. A string containing just one character.
+4. A string containing uppercase vowels.
+5. An empty string.
+6. A string containing repeated vowels.
 
 ## 7. Attempts and Mistakes
 
-### First Attempt
+In my first attempt, I made a few mistakes that I had to correct.
 
-My initial solution had several problems:
+First, I tried changing the characters of the original string directly using their indexes. I later learned that Python strings are immutable, so I converted the string into a list instead.
 
-1. I tried modifying a string directly using an index. Python strings are immutable.
-2. I used `while left != right`, which does not correctly handle pointers crossing.
-3. I moved both pointers without checking whether they had found vowels.
-4. I did not correctly swap the two characters.
+I also used `while left != right` as my loop condition. This was not correct because the pointers could cross each other without becoming equal. I changed it to `while left < right`.
 
-### What I Learned
+Another mistake was moving both pointers without checking whether they had found vowels. I corrected this by making each pointer move independently until it finds a vowel.
 
-- Python strings are immutable.
-- Lists allow individual elements to be modified.
-- Two Pointers can search from opposite directions.
-- Pointer movement must depend on the problem conditions.
-- Python supports swapping using tuple unpacking:
+Finally, I had a problem with swapping the characters. My first approach overwrote the original value before I could use it. I learned to use Python's tuple unpacking to swap two values correctly:
 
-```python
-s[left], s[right] = s[right], s[left]
-```
+`s[left], s[right] = s[right], s[left]`
 
-These corrections helped me develop the accepted solution.
-
----
+Through these mistakes, I understood how the Two Pointers technique works and why the movement of each pointer must follow the conditions of the problem.
 
 ## Proof of Acceptance
 
-- **Problem:** 345. Reverse Vowels of a String
-- **Platform:** LeetCode
-- **Language:** Python 3
-- **Result:** Accepted
+Problem: 345. Reverse Vowels of a String
 
-See the corresponding screenshots in the repository's `screenshots` folder.
+Platform: LeetCode
+
+Language: Python 3
+
+Result: Accepted
+
+Test Cases Passed: 481 / 481
+
+Runtime: 15 ms
+
+Runtime Percentile: 75.45%
+
+Memory: 13.49 MB
+
+Memory Percentile: 92.13%
+
+Submission Date: December 3, 2026
+
+The screenshots showing the successful test run and the accepted submission are saved in the screenshots folder of this repository.
