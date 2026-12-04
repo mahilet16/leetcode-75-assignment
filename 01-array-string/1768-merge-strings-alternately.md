@@ -26,14 +26,23 @@ Input: `word1 = "abc"`, `word2 = "pqrs"`
 Output: `"apbqcrs"`
 
 ## 3. Analysis
+## Complexity Analysis
 
 **Time Complexity: O(n + m)**
 
-I visit each character in both strings once, so the time depends on the total length of the two strings.
+- Comparing the lengths takes O(1).
+- The first loop runs up to the length of the shorter string: O(min(n, m)).
+- The second loop adds the remaining characters: O(|n - m|).
+- Joining the merged list takes O(n + m).
+
+Therefore: O(min(n, m)) + O(|n - m|) + O(n + m) = **O(n + m)**.
 
 **Space Complexity: O(n + m)**
 
-I used a separate list to store the merged characters, so the extra space depends on the total length of both strings.
+- The merged list stores all characters from both strings.
+- The resulting string also contains n + m characters.
+
+Therefore: **O(n + m)** auxiliary space.
 
 # Edge Cases
 

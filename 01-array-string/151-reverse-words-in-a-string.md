@@ -27,13 +27,24 @@ Output: `"mahilet am i hi"`
 
 ## 3. Analysis
 
+## Complexity Analysis
+
 **Time Complexity: O(n)**
 
-Splitting the string, reversing the words, and joining them all take linear time.
+- split() goes through the input string: O(n).
+- The while loop reverses the words using two pointers: O(k), where k is the number of words.
+- join() combines the words into a string: O(n).
+
+Since k cannot be greater than n:
+
+Therefore: O(n) + O(k) + O(n) = **O(n)**.
 
 **Space Complexity: O(n)**
 
-I used a list to store the individual words, which requires additional space.
+- split() creates a list of words.
+- The list and the resulting string require space proportional to the input size.
+
+Therefore: **O(n)** auxiliary space.
 
 ## 4. Edge Cases
 

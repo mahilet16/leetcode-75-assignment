@@ -26,13 +26,27 @@ Output: `True`
 
 ## 3. Analysis
 
+## Complexity Analysis
+
 **Time Complexity: O(n)**
 
-I go through string `t` only once, so the time depends on its length. 
+Let n be the length of string t and m be the length of string s.
+
+- Initializing the two pointers takes O(1).
+- The while loop moves j through t at most n times.
+- Pointer i increases at most m times.
+- Each comparison takes O(1).
+
+Therefore: O(n) + O(m) = O(n + m).
+
+Since m cannot exceed n for a successful subsequence, the time complexity is **O(n)**.
 
 **Space Complexity: O(1)**
 
-I only used two pointer variables and did not create another list or string.
+- Only two pointers, i and j, are used.
+- No additional list, string, or data structure is created.
+
+Therefore: **O(1)** auxiliary space.
 
 ## 4. Edge Cases
 

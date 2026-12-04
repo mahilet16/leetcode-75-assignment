@@ -28,14 +28,22 @@ Output: `["a","3","b","2","c"]`
 Returned length: `5`
 
 ## 3. Analysis
+## Complexity Analysis
 
 **Time Complexity: O(n)**
 
-I go through the original list and then copy the compressed characters back. Both operations take linear time.
+- The first for loop visits every character once: O(n).
+- Appending characters and count digits takes O(n) total across the loop.
+- The second for loop copies the compressed characters back: O(n).
+
+Therefore: O(n) + O(n) + O(n) = **O(n)**.
 
 **Space Complexity: O(n)**
 
-I used an additional list called `combined` to store the compressed result.
+- The combined list stores the compressed characters.
+- In the worst case, it can contain n characters.
+
+Therefore: **O(n)** auxiliary space.
 
 ## 4. Edge Cases
 

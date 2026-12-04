@@ -22,10 +22,23 @@ s[left], s[right] = s[right], s[left]
 - The string becomes `"holle"`.
 
 ## 3.analysis
-# Time Complexity: O(n)
-The solution takes O(n) time because both pointers move through the string from opposite directions. Each character is checked at most a constant number of times.
-# Space Complexity: O(n)
-I converted the original string into a list so that I could change individual characters. This list requires additional space depending on the length of the string. Therefore, the space complexity is O(n).
+## Complexity Analysis
+
+**Time Complexity: O(n)**
+
+- Converting the string into a list takes O(n).
+- The two pointers move through the string from opposite directions.
+- Each pointer moves forward or backward at most n times.
+- Joining the list back into a string takes O(n).
+
+Therefore: O(n) + O(n) + O(n) = **O(n)**.
+
+**Space Complexity: O(n)**
+
+- Converting the string into a list creates a new list of n characters.
+- The pointers and other variables use O(1) space.
+
+Therefore: O(n) + O(1) = **O(n)**.
 
 ## 4. Edge Cases
 1. A string that does not contain any vowels.
