@@ -28,7 +28,7 @@ Output: `True`
 
 **Time Complexity: O(n)**
 
-I go through string `t` only once, so the time depends on its length. and n is number of inputs in s not in t.
+I go through string `t` only once, so the time depends on its length. 
 
 **Space Complexity: O(1)**
 
