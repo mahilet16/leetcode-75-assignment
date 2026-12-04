@@ -1,42 +1,46 @@
 # 443. String Compression
 
-**Difficulty:** Medium  
-**Topic:** String / Two Pointers  
-**Language:** Python 3
+Difficulty: Medium  
+Topic: String / Two Pointers
 
-## 1. Problem Explanation
-The task is to compress a list of characters by replacing consecutive repeated characters with the character and its count.
+## 1. Description
 
-**Example:**
-- Input: `["a","a","a","b","b","c"]`
-- Output: `["a","3","b","2","c"]`
-- Return: `5`
+In this problem, we are given a list of characters, and we have to compress consecutive repeated characters.
 
-## 2. Key Idea
-I used a counter to count consecutive repeated characters and a temporary list to store the compressed result.
+- First, I initialized `count = 1` to count repeated characters.
+- I created an empty list called `combined` to store the compressed characters.
+- I used a for loop to compare each character with the next one.
+- If the characters are the same, I increase the count.
+- If they are different, I add the character to the list.
+- If the count is greater than 1, I also add the count as separate digits using `extend(str(count))`.
+- Finally, I copied the compressed characters back into the original list and returned the new length.
 
-## 3. Approach
-First, I initialized `count` to 1 and created an empty list called `combined`. I used a for loop to compare each character with the next one. If they were equal, I increased the count. Otherwise, I added the character to `combined` and added its count if it appeared more than once. Then I reset the count to 1.
+## 2. Example
 
-Finally, I copied the compressed characters into the original list and returned the length of the compressed result.
+Input: `["a","a","a","b","b","c"]`
 
-## 4. Example Walkthrough
-For `["a","a","a","b","b"]`:
+- The character `a` appears three times, so it becomes `a, 3`.
+- The character `b` appears twice, so it becomes `b, 2`.
+- The character `c` appears once, so it stays as `c`.
 
-- Three `a` characters become `"a", "3"`.
-- Two `b` characters become `"b", "2"`.
+Output: `["a","3","b","2","c"]`
 
-Final result: `["a","3","b","2"]`
+Returned length: `5`
 
-## 5. Complexity
-- **Time:** O(n), because I go through the characters and copy the result.
-- **Space:** O(n), because I use an additional list.
+## 3. Analysis
 
-## 6. Edge Cases
-- A single character.
-- No repeated characters.
-- All characters are the same.
-- A character repeated more than 9 times.
+**Time Complexity: O(n)**
 
-## 7. Attempts and Mistakes
-At first, I had an index error when checking the next character. I also learned that `append()` adds a complete string as one element, while `extend()` adds each digit separately. This helped me handle counts such as 12 correctly.
+I go through the original list and then copy the compressed characters back. Both operations take linear time.
+
+**Space Complexity: O(n)**
+
+I used an additional list called `combined` to store the compressed result.
+
+## 4. Edge Cases
+
+1. A list containing only one character.
+2. A list with no repeated characters.
+3. A list where all characters are the same.
+4. A character repeated more than nine times.
+5. An empty list.

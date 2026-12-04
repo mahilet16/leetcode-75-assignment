@@ -1,38 +1,44 @@
 # 151. Reverse Words in a String
 
-**Difficulty:** Medium  
-**Topic:** String Manipulation / Two Pointers  
-**Language:** Python 3
+Difficulty: Medium  
+Topic: String / Two Pointers
 
-## 1. Problem Explanation
-The task is to reverse the order of words in a sentence. Extra spaces should be removed, leaving only one space between words.
+## 1. Description
 
-**Example:**
-- Input: `"  hello   world  "`
-- Output: `"world hello"`
+In this problem, we are given a string containing words separated by spaces. We have to reverse the order of the words and remove unnecessary spaces.
 
-## 2. Key Idea
-I used `split()` to separate the sentence into words, then used two pointers to reverse their order.
+- First, I used `split()` to separate the string into individual words.
+- The `split()` method also removes extra spaces at the beginning, end, and between words.
+- I initialized two pointers: `first = 0` and `last = len(word) - 1`.
+- I used a while loop to swap the first and last words.
+- I continued moving the pointers toward each other until they met.
+- Finally, I used `" ".join(word)` to combine the words with only one space between them.
 
-## 3. Approach
-First, I used `s.split()` to remove unnecessary spaces and store the words in a list. I placed one pointer at the beginning and another at the end. Then, I swapped the words while moving both pointers toward the middle. Finally, I used `" ".join(word)` to combine the reversed words with single spaces.
+## 2. Example
 
-## 4. Example Walkthrough
-Input: `"hello world"`
+Input: `"  hi   i am   mahilet  "`
 
-- After `split()`: `["hello", "world"]`
-- After swapping: `["world", "hello"]`
-- Final result: `"world hello"`
+- First, `split()` separates the words and removes unnecessary spaces.
+- The words become `["hi", "i", "am", "mahilet"]`.
+- I swap the first and last words.
+- Then I continue swapping until the order is reversed.
 
-## 5. Complexity
-- **Time:** O(n), because the words are processed and joined.
-- **Space:** O(n), because a list is created to store the words.
+Output: `"mahilet am i hi"`
 
-## 6. Edge Cases
-- Extra spaces at the beginning or end.
-- Multiple spaces between words.
-- A sentence containing only one word.
-- An empty string.
+## 3. Analysis
 
-## 7. Mistakes and What I Learned
-At first, I tried reversing the characters instead of the words. I learned that `split()` separates a sentence into words and `" ".join()` combines them with exactly one space.
+**Time Complexity: O(n)**
+
+Splitting the string, reversing the words, and joining them all take linear time.
+
+**Space Complexity: O(n)**
+
+I used a list to store the individual words, which requires additional space.
+
+## 4. Edge Cases
+
+1. A string containing only one word.
+2. A string with extra spaces.
+3. An empty string.
+4. A string with multiple words.
+5. A string with leading and trailing spaces.
