@@ -1,7 +1,7 @@
 # 2300. Successful Pairs of Spells and Potions
 
 Difficulty: Medium  
-Topic: Array / Sorting / Binary Search
+Topic:Binary Search
 
 ## 1. Description
 
