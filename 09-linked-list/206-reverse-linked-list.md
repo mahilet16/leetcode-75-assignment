@@ -1,7 +1,7 @@
 # 206. Reverse Linked List
 
 Difficulty: Easy  
-Topic: Linked List 
+Topic: Linked List ![alt text](image.png)
 
 ## 1. Description
 
