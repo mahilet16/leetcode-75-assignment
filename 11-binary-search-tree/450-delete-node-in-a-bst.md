@@ -2,72 +2,61 @@
 
 Difficulty: Medium
 
-Topic: Binary Search 
+Topic: Binary Search Tree / Recursion
 
 ## 1. Description
 
 The task was to delete a node with a given value from a Binary Search Tree and return the updated tree.
 
-I solved it using recursion. First, I searched for the node by comparing the key with the current node's value. If the key was smaller, I moved left; if it was larger, I moved right.
+I solved it using recursion.
 
-When I found the node, I handled three situations:
-- If it had no left child, I returned its right child.
-- If it had no right child, I returned its left child.
-- If it had two children, I found the smallest node in its right subtree (the inorder successor), replaced the current node's value with it, and then deleted the original successor.
-
-I also assigned the returned recursive calls back to the left or right child to keep the updated tree connected.
+- I compared the key with the current node to decide whether to search left or right.
+- If the node had no left child, I returned its right child.
+- If the node had no right child, I returned its left child.
+- If the node had two children, I found the smallest node in its right subtree and used it as the inorder successor.
+- I replaced the current node's value with the successor's value.
+- Finally, I deleted the original successor and reconnected the updated subtree.
 
 ## 2. Example
 
-**Input:**
+Input:
 
-```text
-        5
-       / \
-      3   6
-     / \   \
-    2   4   7
+Tree: 5, 3, 6, 2, 4, 7
 
-key = 3
-```
+Key: 3
 
-**Output:**
+Output:
 
-```text
-        5
-       / \
-      4   6
-     /     \
-    2       7
-```
+Tree: 5, 4, 6, 2, 7
 
-**Explanation:**
+Explanation:
 
-Node 3 had two children, so I replaced it with its inorder successor, 4, and then deleted the original node containing 4.
+- Node 3 had two children.
+- Its inorder successor was 4.
+- I replaced 3 with 4 and deleted the original node containing 4.
 
 ## 3. Analysis
 
 ### Complexity Analysis
 
-**Time Complexity: O(h)**
+Time Complexity: O(h)
 
 - Checking whether the current node is None: O(1).
 - Comparing the key with the current node: O(1).
 - Moving to the left or right subtree: O(1) per call.
-- Finding the inorder successor: O(h) in the worst case.
-- Deleting the original successor: O(h) in the worst case.
+- Finding the inorder successor: O(h).
+- Deleting the original successor: O(h).
 - Each operation follows a path through the tree.
 
 Total: O(h).
 
-For a balanced BST: O(log n).
+- Balanced BST: O(log n).
+- Skewed BST: O(n).
 
-For a skewed BST: O(n).
-
-**Space Complexity: O(h)**
+Space Complexity: O(h)
 
 - Recursive calls use the call stack.
-- The maximum number of active calls depends on the tree height.
+- The maximum number of active calls depends on the height of the tree.
 
 Total: O(h).
 
