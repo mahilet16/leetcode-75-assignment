@@ -2,17 +2,22 @@
 
 Difficulty: Medium
 
-Topic: Binary Tree
+Topic: Binary Tree 
 
 ## 1. Description
 
-Given the root of a binary tree and an integer `targetSum`, return the number of paths where the sum of the node values equals `targetSum`. A path can start and end at any nodes but must move from parent to child.
+Given the root of a binary tree and a target sum, count the number of paths whose node values add up to the target. A path can start at any node and must move downward from parent to child.
+
+I solved this using two recursive functions:
+- `count_from_node()` starts from a given node and calculates the sums of all downward paths starting there.
+- `pathSum()` visits every node and calls the helper function to check paths starting from that node.
+- The counts returned by the current node, left subtree, and right subtree are added to get the final result.
 
 ## 2. Example
 
 **Input:**
 
-```text
+```text id="twyyww"
         10
        /  \
       5   -3
@@ -26,15 +31,14 @@ Target Sum = 8
 
 **Output:** 3
 
-**Explanation:** The valid paths are:
+**Explanation:**
 
-- 5 → 3
-- 5 → 2 → 1
-- -3 → 11
+The valid paths are:
+- 5 → 3 = 8
+- 5 → 2 → 1 = 8
+- -3 → 11 = 8
 
 ## 3. Analysis
-
-Use two recursive functions. `count_from_node()` counts valid paths starting from the current node, while `pathSum()` visits every node and starts a new path search. The running sum is updated as we move down the tree, and the returned counts are added together.
 
 ### Complexity Analysis
 
@@ -45,9 +49,9 @@ Use two recursive functions. `count_from_node()` counts valid paths starting fro
 - Add node value to current sum: O(1) per call.
 - Compare current sum with target: O(1) per call.
 - Update count: O(1) per call.
-- Recursive left and right calls: O(n) for each complete traversal from a starting node.
-- Outer recursive calls start a new traversal from every node.
-- In a skewed tree, total visits are n + (n-1) + ... + 1.
+- Recursive left and right calls: together explore all descendants of the starting node.
+- The outer function starts a new path search from every node.
+- In a skewed tree, the total visits are n + (n-1) + ... + 1.
 
 Total: O(n²) worst case.
 
