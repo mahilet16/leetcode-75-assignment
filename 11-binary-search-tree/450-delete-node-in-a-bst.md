@@ -2,7 +2,7 @@
 
 Difficulty: Medium
 
-Topic: Binary Search Tree / Recursion
+Topic: Binary Search Tree 
 
 ## 1. Description
 
