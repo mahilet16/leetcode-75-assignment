@@ -1,7 +1,7 @@
 # 1448. Count Good Nodes in Binary Tree
 
 Difficulty: Medium  
-Topic: Binary Tree / DFS / Recursion
+Topic: Binary Tree "
 
 ## 1. Description
 
