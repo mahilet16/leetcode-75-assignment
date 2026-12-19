@@ -2,22 +2,17 @@
 
 Difficulty: Medium
 
-Topic: Binary Tree 
+Topic: Binary Tree
 
 ## 1. Description
 
-- The goal is to count the number of paths in a binary tree whose sum equals the given `targetSum`.
-- A path must move from parent to child, but it does not have to start at the root or end at a leaf.
-- I used DFS with prefix sum and a dictionary to keep track of previous sums.
-- For each node, I calculate the current path sum and check whether `current_sum - targetSum` exists in the dictionary.
-- I increase the count when a matching previous sum is found.
-- I use backtracking to remove the current prefix sum when returning from a branch.
+Given the root of a binary tree and an integer `targetSum`, return the number of paths where the sum of the node values equals `targetSum`. A path can start and end at any nodes but must move from parent to child.
 
 ## 2. Example
 
 **Input:**
 
-
+```text
         10
        /  \
       5   -3
@@ -25,59 +20,48 @@ Topic: Binary Tree
     3   2    11
    / \   \
   3  -2   1
-
+```
 
 Target Sum = 8
 
-**Output:**
+**Output:** 3
 
+**Explanation:** The valid paths are:
 
-3
-
-
-**Explanation:**
-
-There are three valid paths:
-
-- 5 → 3 = 8
-- 5 → 2 → 1 = 8
-- -3 → 11 = 8
+- 5 → 3
+- 5 → 2 → 1
+- -3 → 11
 
 ## 3. Analysis
 
-- Initialize a dictionary with `{0: 1}` to account for paths starting at the root.
-- Use DFS to visit each node and calculate the running sum.
-- Check whether `current_sum - targetSum` exists in the dictionary.
-- Update the dictionary with the current prefix sum.
-- Recursively explore the left and right children.
-- Decrease the current prefix sum count when returning from a branch to prevent it from affecting other branches.
-- Return the total number of valid paths.
+Use two recursive functions. `count_from_node()` counts valid paths starting from the current node, while `pathSum()` visits every node and starts a new path search. The running sum is updated as we move down the tree, and the returned counts are added together.
 
 ### Complexity Analysis
 
-**Time Complexity: O(n)**
+**Time Complexity: O(n²) worst case**
 
-- Initialize the dictionary: O(1).
-- Visit each node once using DFS: O(n).
-- Calculate the running sum at each node: O(1).
-- Search the dictionary using `get()`: O(1) average.
-- Update the dictionary: O(1) average.
-- Explore the left and right children: O(n) total across the tree.
-- Remove the current prefix sum when backtracking: O(1) per node.
+- Function definition: O(1).
+- Check whether node is None: O(1) per call.
+- Add node value to current sum: O(1) per call.
+- Compare current sum with target: O(1) per call.
+- Update count: O(1) per call.
+- Recursive left and right calls: O(n) for each complete traversal from a starting node.
+- Outer recursive calls start a new traversal from every node.
+- In a skewed tree, total visits are n + (n-1) + ... + 1.
 
-Total: **O(n)**
+Total: O(n²) worst case.
 
-**Space Complexity: O(n)**
+**Space Complexity: O(h)**
 
-- Prefix sum dictionary: O(n) in the worst case.
-- Recursive DFS call stack: O(h), where h is the tree height.
-- Total: **O(n)** in the worst case.
+- Recursive call stack: O(h), where h is the height of the tree.
+- No additional data structures are used.
+
+Total: O(h), worst case O(n).
 
 ## 4. Edge Cases
 
-- Empty tree: return 0.
-- A single node equal to the target: return 1.
-- A single node not equal to the target: return 0.
-- Negative node values: prefix sums correctly handle negative numbers.
-- Multiple paths with the same sum: count all valid paths.
-- Paths starting below the root: they are counted using prefix sums.
+- Empty tree.
+- Single node equal to target.
+- Single node not equal to target.
+- Negative node values.
+- Multiple paths with the same target sum.
